@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Turn your AI coding assistant into a council of advisors that debates a decision before you commit to it — install with npx, no API keys, no servers.",
   "bin": {
-    "council": "./bin/council.js"
+    "council": "bin/council.js"
   },
   "scripts": {
     "test": "node --test"
