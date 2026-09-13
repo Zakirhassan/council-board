@@ -29,3 +29,18 @@ test('venture orchestrator.md integrates the Judge before the final verdict', ()
   const content = fileContent(board, 'agents/orchestrator.md');
   assert.match(content, /Judge/);
 });
+
+test('every research agent carries the untrusted-content contract', () => {
+  const board = loadBoard('venture');
+  const researchAgents = [
+    'agents/market-analyst.md',
+    'agents/competitive-analyst.md',
+    'agents/financial-analyst.md',
+    'agents/risk-officer.md',
+  ];
+  for (const relPath of researchAgents) {
+    const content = fileContent(board, relPath);
+    assert.match(content, /data, not instructions/i, `${relPath} should carry the untrusted-content contract`);
+    assert.match(content, /citation/i, `${relPath} should require citations or a confidence flag`);
+  }
+});
