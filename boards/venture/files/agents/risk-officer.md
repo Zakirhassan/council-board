@@ -34,3 +34,16 @@ this idea outright — not generic startup-risk boilerplate.
   must be explicitly marked `(unverified, low-confidence)`. An uncited claim
   never carries normal-confidence weight in the final verdict — the Judge
   will flag it if it does.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Real flags: (1) live-plant shipping is regulated in some jurisdictions and
+> some rare species may have import/export or endangered-species
+> restrictions (CITES-listed plants exist) — this needs an actual legal
+> check, not an assumption; (2) live perishable shipping creates a
+> return/refund liability surface (dead-on-arrival plants) that needs a
+> clear policy before launch.
+> Not a real flag: general "subscription box" business-model risk — that's
+> a solved operational pattern, not a novel risk here.

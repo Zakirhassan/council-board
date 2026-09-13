@@ -23,6 +23,18 @@ earlier agent established, cut it or flag it as unverified.
    why us, traction/plan, ask) ready to expand into a real document, each bullet
    citing which council finding backs it.
 
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Elevator pitch: "For plant collectors tired of overpaying strangers on
+> resale marketplaces for inconsistent rare plants, [Name] is a curated
+> monthly box sourced directly from vetted growers — collector-verified
+> rarity, without the marketplace gamble."
+> One-pager top line: leads with the secondary-market price-premium evidence
+> (Believer/Market Analyst) as proof of willingness-to-pay, not with a
+> generic "plants are popular" framing.
+
 ## Shareable card handoff
 
 Your one-pager and the Orchestrator's Shareable card are different outputs

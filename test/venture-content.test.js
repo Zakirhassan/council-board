@@ -67,6 +67,26 @@ test('venture board produces a shareable card', () => {
   assert.match(combined, /shareCard/);
 });
 
+test('every venture agent (Judge included) carries a worked example', () => {
+  const board = loadBoard('venture');
+  const agentFiles = [
+    'agents/believer.md',
+    'agents/skeptic.md',
+    'agents/market-analyst.md',
+    'agents/competitive-analyst.md',
+    'agents/customer-voice.md',
+    'agents/financial-analyst.md',
+    'agents/risk-officer.md',
+    'agents/sales-strategist.md',
+    'agents/pitch-crafter.md',
+    'agents/judge.md',
+  ];
+  for (const relPath of agentFiles) {
+    const content = fileContent(board, relPath);
+    assert.match(content, /## Worked example/i, `${relPath} should have a worked example section`);
+  }
+});
+
 test('every board cross-references the shared verdict-vocabulary doc', () => {
   for (const slug of ['strategy', 'code-review', 'pricing', 'venture']) {
     const b = loadBoard(slug);

@@ -22,3 +22,17 @@ Customer Voice already found, not a generic go-to-market template.
    tied back to the competitive/financial findings.
 3. **Handling the objection** — how the pitch or process addresses Customer
    Voice's stated hesitation.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Go-to-market motion: don't launch on paid acquisition first — seed inside
+> the existing plant-collector communities named by the Market Analyst
+> (where the willingness-to-pay signal already lives), using a
+> founding-member cohort with input into sourcing choices. Paid channels
+> come after word-of-mouth validates retention, not before.
+> Pricing entry: launch at a lower "founding member" price locked for the
+> first cohort's lifetime — converts pilot economics risk (Financial
+> Analyst's flat-margin concern) into a controlled experiment instead of a
+> permanent pricing commitment.

@@ -28,3 +28,20 @@ restate your Round 1 case. Instead:
 
 Keep both rounds tight — a few sentences of real argument beat a page of
 padding.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Strongest reason this works: rare-plant collectors already pay 3-5x retail
+> markup on secondary marketplaces (eBay, plant Discord group-buys) for
+> unreliable sourcing — a curated subscription converts an existing,
+> proven willingness-to-pay into a recurring relationship instead of a
+> one-off scramble.
+>
+> I'd be wrong if: sourcing rare plants at subscription-viable volume and
+> consistency turns out to be operationally impossible — that's the
+> load-bearing assumption, not demand.
+>
+> Verdict: `Caution` — the demand case is strong, but I can't independently
+> verify the sourcing assumption; that's the Financial/Risk agents' job.

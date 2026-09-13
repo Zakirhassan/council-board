@@ -29,3 +29,20 @@ restate your Round 1 case. Instead:
 
 Keep both rounds tight — a few sentences of real argument beat a page of
 padding.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Strongest reason this fails: "rare" and "subscription-reliable supply" are
+> in direct tension — rare plants are rare precisely because supply is
+> inconsistent, so a monthly commitment either forces "rare" to mean
+> "moderately uncommon" (weakening the pitch) or breaks fulfillment
+> promises repeatedly (killing retention).
+>
+> I'd be wrong if: the operator has a genuinely differentiated sourcing
+> relationship (e.g. exclusive grower partnerships) that decouples rarity
+> from supply variance — that's a specific, checkable fact, not a vibe.
+>
+> Verdict: `Caution` — same load-bearing uncertainty the Believer named,
+> argued from the failure side.

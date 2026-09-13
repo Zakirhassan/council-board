@@ -34,3 +34,18 @@ sane unit economics.
   must be explicitly marked `(unverified, low-confidence)`. An uncited claim
   never carries normal-confidence weight in the final verdict — the Judge
   will flag it if it does.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Unit economics: if rare specimens cost $25-60 wholesale and the box sells
+> for $65/month, gross margin is thin-to-negative on the highest-rarity
+> boxes unless pricing tiers by rarity — a flat monthly price likely can't
+> absorb genuine rarity without a loss-leader early-box strategy
+> (unverified, low-confidence — wholesale rare-plant pricing wasn't sourced
+> from a live quote, only general category knowledge).
+> Cost to validate: a single-cohort pilot (20-30 subscribers, one sourcing
+> relationship) is cheap to run before committing to inventory at scale.
+> Riskiest number: the assumed $25-60 wholesale cost — if actual sourcing
+> runs higher, the whole pricing model needs rework before Go.

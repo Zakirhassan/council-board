@@ -39,3 +39,19 @@ beats an exhaustive market map.
   must be explicitly marked `(unverified, low-confidence)`. An uncited claim
   never carries normal-confidence weight in the final verdict — the Judge
   will flag it if it does.
+
+## Worked example
+
+> Idea: a subscription box curating rare houseplants.
+>
+> Who has this problem: hobbyist collectors already active in plant-specific
+> online communities, not general houseplant buyers.
+> How big, roughly: a niche within the broader ~$2B US houseplant market —
+> order of magnitude "tens of thousands" of serious collectors willing to
+> pay a premium, based on active membership counts in major plant-collector
+> Discord/Facebook groups (unverified, low-confidence — no primary source
+> checked).
+> Evidence of existing demand: active secondary-market price premiums (cited
+> above by the Believer) are real observable demand signal.
+> Fact most likely wrong: the "tens of thousands" sizing — it's an inference
+> from community size, not a validated addressable-market figure.
