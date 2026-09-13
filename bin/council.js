@@ -6,6 +6,7 @@ const path = require('path');
 const { detectTool } = require('../src/detect');
 const { listBoards, loadBoard } = require('../src/boards');
 const { validateSession } = require('../src/schema');
+const { recordInstall } = require('../src/manifest');
 const {
   installClaudeCode,
   installCursor,
@@ -89,6 +90,7 @@ function runInit(args, cwd) {
   }
 
   const logPath = ensureMemoryLog(cwd);
+  recordInstall(cwd, { slug: board.slug, version: board.version, source: 'builtin', tool });
 
   console.log(`Installed "${board.title}" for ${toolLabel}.`);
   console.log(`  -> ${path.relative(cwd, dest)}`);

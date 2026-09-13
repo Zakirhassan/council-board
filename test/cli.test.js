@@ -91,6 +91,16 @@ test('council validate exits 1 for a missing file', () => {
   assert.match(result.stderr, /not found|ENOENT/i);
 });
 
+test('council init records the install in .council/installed.json', () => {
+  const cwd = makeTmpDir();
+  fs.mkdirSync(path.join(cwd, '.claude'));
+  run(['init', 'strategy'], cwd);
+  const manifest = JSON.parse(fs.readFileSync(path.join(cwd, '.council', 'installed.json'), 'utf8'));
+  assert.equal(manifest.boards.strategy.source, 'builtin');
+  assert.equal(manifest.boards.strategy.tool, 'claude-code');
+  assert.ok(manifest.boards.strategy.version);
+});
+
 test('council validate exits 1 for invalid JSON', () => {
   const cwd = makeTmpDir();
   const file = path.join(cwd, 'session.json');
