@@ -101,6 +101,44 @@ test('council init records the install in .council/installed.json', () => {
   assert.ok(manifest.boards.strategy.version);
 });
 
+const FIXTURE_PACKAGE = path.join(__dirname, 'fixtures', 'council-board-fixture');
+
+test('council install adds an external board and installs it for the detected tool', () => {
+  const cwd = makeTmpDir();
+  fs.mkdirSync(path.join(cwd, '.claude'));
+  const result = run(['install', FIXTURE_PACKAGE], cwd);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(fs.existsSync(path.join(cwd, '.claude', 'skills', 'council-sample-fixture', 'SKILL.md')));
+  const manifest = JSON.parse(fs.readFileSync(path.join(cwd, '.council', 'installed.json'), 'utf8'));
+  assert.equal(manifest.boards['sample-fixture'].source, 'npm:council-board-fixture');
+  assert.equal(manifest.boards['sample-fixture'].version, '1.0.0');
+});
+
+test('council install exits 1 for a package with no boards', () => {
+  const cwd = makeTmpDir();
+  const emptyPkgDir = path.join(cwd, 'empty-pkg');
+  fs.mkdirSync(emptyPkgDir, { recursive: true });
+  fs.writeFileSync(path.join(emptyPkgDir, 'package.json'), JSON.stringify({ name: 'empty-pkg', version: '1.0.0' }), 'utf8');
+  const result = run(['install', emptyPkgDir], cwd);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /No boards found/);
+});
+
+test('council upgrade reports up-to-date for a freshly installed builtin board', () => {
+  const cwd = makeTmpDir();
+  fs.mkdirSync(path.join(cwd, '.claude'));
+  run(['init', 'strategy'], cwd);
+  const result = run(['upgrade', 'strategy'], cwd);
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /up to date/i);
+});
+
+test('council upgrade exits 1 for a board that was never installed', () => {
+  const result = run(['upgrade', 'strategy'], makeTmpDir());
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /not installed/i);
+});
+
 test('council validate exits 1 for invalid JSON', () => {
   const cwd = makeTmpDir();
   const file = path.join(cwd, 'session.json');
