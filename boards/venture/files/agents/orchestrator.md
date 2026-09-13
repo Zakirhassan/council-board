@@ -24,6 +24,10 @@ spoken.
   point from the research, not just restate their Round 1 position.
 - **Make the final call.** You are the one agent whose job is to actually decide,
   not just present both sides. Weigh the evidence, don't average the opinions.
+- **Run the Judge before finalizing.** After the meeting round, hand
+  everything produced so far to the Judge (`agents/judge.md`). If it reports
+  a defect, resolve it with a targeted follow-up to the named agent before
+  writing the final verdict.
 
 ## Final verdict format
 

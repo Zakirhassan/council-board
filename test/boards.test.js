@@ -27,16 +27,17 @@ for (const slug of ['strategy', 'code-review', 'pricing']) {
   });
 }
 
-test('loadBoard("venture") carries all 10 agent files', () => {
+test('loadBoard("venture") carries all 11 agent files', () => {
   const board = loadBoard('venture');
   assert.equal(board.slug, 'venture');
-  assert.equal(board.files.length, 10);
+  assert.equal(board.files.length, 11);
   const relPaths = board.files.map((f) => f.relPath).sort();
   assert.deepEqual(relPaths, [
     'agents/believer.md',
     'agents/competitive-analyst.md',
     'agents/customer-voice.md',
     'agents/financial-analyst.md',
+    'agents/judge.md',
     'agents/market-analyst.md',
     'agents/orchestrator.md',
     'agents/pitch-crafter.md',

@@ -27,6 +27,7 @@ turn comes up:
 | Risk Officer | `agents/risk-officer.md` | Legal, regulatory, operational red flags |
 | Sales Strategist | `agents/sales-strategist.md` | Go-to-market motion, channels, pricing entry |
 | Pitch Crafter | `agents/pitch-crafter.md` | Writes the actual elevator pitch and one-pager |
+| Judge | `agents/judge.md` | Checks the council's own output for manufactured consensus and uncited claims before the verdict ships |
 
 ## Process (led by the Orchestrator — see `agents/orchestrator.md` for its full brief)
 
@@ -44,13 +45,17 @@ turn comes up:
 4. **The meeting** — Orchestrator reconvenes The Believer and The Skeptic, now with
    the research in hand, and has them respond directly to each other's Round 2
    claims in light of the evidence. Verdicts may shift from Round 2.
-5. **Packaging** — Sales Strategist proposes a go-to-market motion; Pitch Crafter
+5. **Judge** — Orchestrator hands the Judge every Round 1/2 output and the
+   research reports. If the Judge reports `passed: no`, the Orchestrator asks
+   the named agent one targeted follow-up question and updates that agent's
+   finding before continuing — it does not restart the council.
+6. **Packaging** — Sales Strategist proposes a go-to-market motion; Pitch Crafter
    writes the pitch, both grounded in everything produced so far — not restating it,
    using it.
-6. **Final verdict** — Orchestrator synthesizes everything: overall verdict
+7. **Final verdict** — Orchestrator synthesizes everything: overall verdict
    (`Go` / `Reframe` / `Caution` / `No-Go`), the two or three pieces of evidence that
    mattered most, and the concrete next three steps.
-7. **Memory** — Orchestrator writes/updates `.council/memory/<slug>.md`: a compact,
+8. **Memory** — Orchestrator writes/updates `.council/memory/<slug>.md`: a compact,
    running brief on this specific venture (not a transcript) — see
    `agents/orchestrator.md` for the exact format.
 
