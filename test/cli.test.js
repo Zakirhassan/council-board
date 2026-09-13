@@ -139,6 +139,23 @@ test('council upgrade exits 1 for a board that was never installed', () => {
   assert.match(result.stderr, /not installed/i);
 });
 
+test('council revisit exits 1 with a clear message when no memory file exists', () => {
+  const result = run(['revisit', 'no-such-idea'], makeTmpDir());
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /no memory file/i);
+});
+
+test('council revisit prints the memory file and a prompt to paste into the assistant', () => {
+  const cwd = makeTmpDir();
+  const memDir = path.join(cwd, '.council', 'memory');
+  fs.mkdirSync(memDir, { recursive: true });
+  fs.writeFileSync(path.join(memDir, 'pet-subscription-box.md'), '# Pet Subscription Box\n\nLast session: 2026-08-01. Current verdict: Caution.\n', 'utf8');
+  const result = run(['revisit', 'pet-subscription-box'], cwd);
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Current verdict: Caution/);
+  assert.match(result.stdout, /Revisit/);
+});
+
 test('council validate exits 1 for invalid JSON', () => {
   const cwd = makeTmpDir();
   const file = path.join(cwd, 'session.json');

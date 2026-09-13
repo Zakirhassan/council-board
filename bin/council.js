@@ -23,6 +23,7 @@ Usage:
   npx council-board list
   npx council-board install <npm-package-or-path> [--tool=<...>]
   npx council-board upgrade <board-slug>
+  npx council-board revisit <idea-slug>
   npx council-board validate <session.json>
   npx council-board help
 
@@ -198,6 +199,30 @@ function runUpgrade(args, cwd) {
   console.log(`  -> ${path.relative(cwd, dest)}`);
 }
 
+function runRevisit(args, cwd) {
+  const slug = args._[1];
+  if (!slug) {
+    console.error('Usage: council revisit <idea-slug>');
+    process.exitCode = 1;
+    return;
+  }
+  const memoryPath = path.join(cwd, '.council', 'memory', `${slug}.md`);
+  if (!fs.existsSync(memoryPath)) {
+    console.error(`No memory file found for "${slug}" at ${path.relative(cwd, memoryPath)}. Run the venture board on this idea at least once first.`);
+    process.exitCode = 1;
+    return;
+  }
+  const content = fs.readFileSync(memoryPath, 'utf8');
+  console.log(content);
+  console.log('---');
+  console.log(
+    `Revisit prompt — paste this to your AI assistant:\n\n` +
+      `"Revisit the ${slug} decision above. Has anything changed since the last ` +
+      `session? Does the real-world outcome so far match what was predicted? ` +
+      `Update .council/memory/${slug}.md accordingly."`
+  );
+}
+
 function runValidate(args) {
   const file = args._[1];
   if (!file) {
@@ -261,6 +286,11 @@ function main() {
 
   if (command === 'upgrade') {
     runUpgrade(args, cwd);
+    return;
+  }
+
+  if (command === 'revisit') {
+    runRevisit(args, cwd);
     return;
   }
 
