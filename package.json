@@ -1,0 +1,41 @@
+{
+  "name": "council-board",
+  "version": "0.1.0",
+  "description": "Turn your AI coding assistant into a council of advisors that debates a decision before you commit to it — install with npx, no API keys, no servers.",
+  "bin": {
+    "council": "./bin/council.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "boards",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "author": "Zakir Hassan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zakirhassan/council-board.git"
+  },
+  "homepage": "https://github.com/Zakirhassan/council-board#readme",
+  "bugs": {
+    "url": "https://github.com/Zakirhassan/council-board/issues"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "claude",
+    "claude-code",
+    "cursor",
+    "codex",
+    "skill",
+    "prompt",
+    "decision-making",
+    "brainstorming",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

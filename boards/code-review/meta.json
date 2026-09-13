@@ -1,0 +1,5 @@
+{
+  "slug": "code-review",
+  "title": "Code Review Board",
+  "description": "Four reviewers independently assess a diff or PR for security, performance, maintainability, and clarity, then hand back a merge call."
+}
