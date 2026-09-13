@@ -55,10 +55,24 @@ expects skills/rules to live. Nothing runs at install time beyond writing files
 | `strategy` (default) | Contrarian, First Principles, Expansionist, Outsider, Executor | Should-I-do-this decisions |
 | `code-review` | Security, Performance, Maintainer, Newbie-reader | Reviewing a diff or PR |
 | `pricing` | Value Seller, Cost Accountant, Competitor Watcher, Customer Advocate, Growth Hacker | Pricing and packaging calls |
+| `venture` | Orchestrator + Believer, Skeptic, Market Analyst, Competitive Analyst, Customer Voice, Financial Analyst, Risk Officer, Sales Strategist, Pitch Crafter (10 total) | End-to-end idea validation |
 
 ```
 npx council-board list
 ```
+
+### `venture`: the AI Council deep-dive
+
+The other boards are one pass: each advisor speaks once, you get a table. `venture`
+is a multi-round process instead — independent debate, then a real research round
+(the Market/Competitive/Financial/Risk agents use your tool's own web search if it
+has one), then the Believer and Skeptic reconvene armed with that research and
+respond to each other directly, then Sales + Pitch package the result, then the
+Orchestrator hands down a final verdict.
+
+It also gets its own standing memory per idea (`.council/memory/<idea-slug>.md`)
+instead of one log line — a brief that grows across sessions as you keep coming
+back to the same venture, rather than starting over each time.
 
 ## Memory and challenge mode
 

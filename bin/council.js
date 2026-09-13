@@ -23,11 +23,13 @@ Boards:
   strategy      Should-I-do-this decisions (default)
   code-review   Security / performance / maintainability review
   pricing       Pricing and packaging decisions
+  venture       10-agent AI Council: debate, research, pitch, and verdict
 
 Examples:
   npx council-board init
   npx council-board init code-review
   npx council-board init pricing --tool=cursor
+  npx council-board init venture
 `;
 
 function printBoards() {
@@ -87,6 +89,9 @@ function runInit(args, cwd) {
 
   console.log(`Installed "${board.title}" for ${toolLabel}.`);
   console.log(`  -> ${path.relative(cwd, dest)}`);
+  if (board.files && board.files.length) {
+    console.log(`  -> plus ${board.files.length} supporting agent file(s)`);
+  }
   console.log(`  -> ${path.relative(cwd, logPath)} (decision log)`);
 
   if (tool === 'codex' || tool === 'generic') {
