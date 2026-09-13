@@ -28,14 +28,18 @@ function walkFiles(dir, base) {
   return out;
 }
 
-function loadBoard(slug) {
-  const dir = path.join(BOARDS_DIR, slug);
-  if (!fs.existsSync(dir)) return null;
-  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+function loadBoardFromDir(dir) {
+  const metaPath = path.join(dir, 'meta.json');
+  if (!fs.existsSync(metaPath)) return null;
+  const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
   const body = fs.readFileSync(path.join(dir, 'body.md'), 'utf8');
   const filesDir = path.join(dir, 'files');
   const files = fs.existsSync(filesDir) ? walkFiles(filesDir, filesDir) : [];
   return { ...meta, body, files };
 }
 
-module.exports = { listBoards, loadBoard, BOARDS_DIR };
+function loadBoard(slug) {
+  return loadBoardFromDir(path.join(BOARDS_DIR, slug));
+}
+
+module.exports = { listBoards, loadBoard, loadBoardFromDir, BOARDS_DIR };

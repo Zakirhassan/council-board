@@ -23,9 +23,32 @@ for (const slug of ['strategy', 'code-review', 'pricing']) {
     assert.ok(board.title.length > 0);
     assert.ok(board.description.length > 0);
     assert.ok(board.body.length > 0);
+    assert.ok(board.version, `${slug} meta.json should have a "version" field`);
     assert.deepEqual(board.files, []);
   });
 }
+
+test('venture board has a version field too', () => {
+  const board = loadBoard('venture');
+  assert.ok(board.version);
+});
+
+test('loadBoardFromDir loads a board the same way loadBoard does for a built-in slug', () => {
+  const { loadBoardFromDir, BOARDS_DIR } = require('../src/boards');
+  const path = require('node:path');
+  const viaSlug = loadBoard('pricing');
+  const viaDir = loadBoardFromDir(path.join(BOARDS_DIR, 'pricing'));
+  assert.deepEqual(viaDir, viaSlug);
+});
+
+test('loadBoardFromDir returns null for a directory with no meta.json', () => {
+  const { loadBoardFromDir } = require('../src/boards');
+  const os = require('node:os');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'council-empty-'));
+  assert.equal(loadBoardFromDir(empty), null);
+});
 
 test('loadBoard("venture") carries all 11 agent files', () => {
   const board = loadBoard('venture');

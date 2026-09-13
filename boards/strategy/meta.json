@@ -1,5 +1,6 @@
 {
   "slug": "strategy",
+  "version": "1.0.0",
   "title": "Strategy Advisory Board",
   "description": "Five advisors independently debate a should-I-do-this decision and hand back a verdict table plus one recommendation."
 }
