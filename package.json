@@ -12,6 +12,7 @@
     "bin",
     "src",
     "boards",
+    "docs",
     "README.md",
     "LICENSE"
   ],

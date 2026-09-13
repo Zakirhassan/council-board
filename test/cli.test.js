@@ -44,3 +44,58 @@ test('council init writes a Claude Code skill when .claude/ is present', () => {
   assert.equal(result.status, 0);
   assert.ok(fs.existsSync(path.join(cwd, '.claude', 'skills', 'council-strategy', 'SKILL.md')));
 });
+
+const { SESSION_SCHEMA_VERSION } = require('../src/schema');
+
+function validSessionFixture() {
+  return {
+    schemaVersion: SESSION_SCHEMA_VERSION,
+    board: 'venture',
+    boardVersion: '1.0.0',
+    mode: 'deep',
+    executionMode: 'single-context',
+    slug: 'pet-subscription-box',
+    timestamp: '2026-09-13T12:00:00.000Z',
+    verdict: 'Go',
+    advisors: [
+      { name: 'The Believer', role: 'believer', verdict: 'Go', take: 'Strong mechanic.' },
+    ],
+    synthesis: 'Proceed.',
+    nextSteps: ['Talk to customers'],
+  };
+}
+
+test('council validate exits 0 for a well-formed session file', () => {
+  const cwd = makeTmpDir();
+  const file = path.join(cwd, 'session.json');
+  fs.writeFileSync(file, JSON.stringify(validSessionFixture()), 'utf8');
+  const result = run(['validate', file], cwd);
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /Valid session file/);
+});
+
+test('council validate exits 1 and lists errors for a malformed session file', () => {
+  const cwd = makeTmpDir();
+  const file = path.join(cwd, 'session.json');
+  const bad = validSessionFixture();
+  delete bad.synthesis;
+  fs.writeFileSync(file, JSON.stringify(bad), 'utf8');
+  const result = run(['validate', file], cwd);
+  assert.equal(result.status, 1);
+  assert.match(result.stdout + result.stderr, /synthesis/);
+});
+
+test('council validate exits 1 for a missing file', () => {
+  const result = run(['validate', 'does-not-exist.json'], makeTmpDir());
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /not found|ENOENT/i);
+});
+
+test('council validate exits 1 for invalid JSON', () => {
+  const cwd = makeTmpDir();
+  const file = path.join(cwd, 'session.json');
+  fs.writeFileSync(file, '{ not json', 'utf8');
+  const result = run(['validate', file], cwd);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /invalid JSON|Unexpected token/i);
+});

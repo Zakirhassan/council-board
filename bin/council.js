@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 'use strict';
 
+const fs = require('fs');
 const path = require('path');
 const { detectTool } = require('../src/detect');
 const { listBoards, loadBoard } = require('../src/boards');
+const { validateSession } = require('../src/schema');
 const {
   installClaudeCode,
   installCursor,
@@ -17,6 +19,7 @@ Council — install an advisor-board skill into your AI coding tool.
 Usage:
   npx council-board init [board] [--tool=<claude-code|cursor|codex|generic>]
   npx council-board list
+  npx council-board validate <session.json>
   npx council-board help
 
 Boards:
@@ -105,6 +108,41 @@ function runInit(args, cwd) {
   }
 }
 
+function runValidate(args) {
+  const file = args._[1];
+  if (!file) {
+    console.error('Usage: council validate <session.json>');
+    process.exitCode = 1;
+    return;
+  }
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (err) {
+    console.error(`File not found: ${file} (${err.code})`);
+    process.exitCode = 1;
+    return;
+  }
+  let session;
+  try {
+    session = JSON.parse(raw);
+  } catch (err) {
+    console.error(`Invalid JSON in ${file}: ${err.message}`);
+    process.exitCode = 1;
+    return;
+  }
+  const { valid, errors } = validateSession(session);
+  if (valid) {
+    console.log('Valid session file.');
+    return;
+  }
+  console.log(`Invalid session file: ${file}`);
+  for (const error of errors) {
+    console.log(`  - ${error}`);
+  }
+  process.exitCode = 1;
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const args = parseArgs(argv);
@@ -123,6 +161,11 @@ function main() {
 
   if (command === 'init') {
     runInit(args, cwd);
+    return;
+  }
+
+  if (command === 'validate') {
+    runValidate(args);
     return;
   }
 
