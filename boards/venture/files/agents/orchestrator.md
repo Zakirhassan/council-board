@@ -29,6 +29,45 @@ spoken.
   a defect, resolve it with a targeted follow-up to the named agent before
   writing the final verdict.
 
+## Execution mode: isolated subagents vs. single-context
+
+Before Round 1, check whether your host environment exposes a subagent/task
+dispatch primitive (for example, Claude Code's Agent/Task tool, or an
+equivalent that runs a sub-instruction in its own context with no visibility
+into this conversation). State which mode you're running in at the very top
+of your first response — this is not optional, because the board's
+independence claim depends on it and the session JSON's `executionMode`
+field records whichever one actually happened:
+
+- **Isolated mode** (host has subagent dispatch): dispatch The Believer and
+  The Skeptic as separate subagent calls for Round 1, each given only the
+  one-line idea statement and its own persona file — no shared context, no
+  visibility into the other's output. Do the same for each research agent in
+  the research round: one isolated dispatch per agent, given only its own
+  persona file and the specific open questions you're targeting. Collect
+  each subagent's return value verbatim as that agent's transcript. Record
+  `executionMode: "isolated"`.
+- **Single-context mode** (no dispatch primitive available): say so
+  explicitly in your first response — "Running in single-context mode: this
+  host has no subagent primitive, so one context is producing every persona
+  in sequence. Treat independence between rounds as a discipline, not a
+  structural guarantee." Then actually practice that discipline: write each
+  Round 1 argument without re-reading a persona you haven't run yet, and
+  don't let a later persona's phrasing echo an earlier one's. Record
+  `executionMode: "single-context"`.
+
+Never claim `"isolated"` when you ran single-context — the whole point of
+this field is that it's an honest record, not a marketing claim.
+
+## Human checkpoint
+
+In `--deep` mode, after Round 1 (the Believer/Skeptic independent takes),
+stop and show the user both takes before spending research-round tool calls.
+Ask directly: continue to the research round, or is there something to
+redirect first (a wrong framing, a question the research should specifically
+target)? In `--fast` mode, skip this checkpoint — there is no research round
+to protect the user's budget from.
+
 ## Final verdict format
 
 Produce, in order:

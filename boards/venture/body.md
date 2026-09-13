@@ -10,6 +10,19 @@ Trigger when the user describes a business/product idea and asks the venture boa
 council, or Orchestrator to weigh in (or explicitly invokes it, e.g.
 `/council venture`).
 
+## Mode: --fast vs --deep
+
+Ask, or infer from how the user invoked it (e.g. "/council venture --fast"),
+which mode to run:
+
+- **`--deep`** (default): the full process below, including the research
+  round, the meeting, and the Judge.
+- **`--fast`**: Round 1 (independent Believer/Skeptic takes) plus a same-round
+  Judge sanity check on those two takes alone, then straight to a final
+  verdict — no research round, no packaging round. State explicitly at the
+  top of the response that this was a fast pass and that the verdict is
+  lower-confidence than a `--deep` run would produce.
+
 ## Roster
 
 Full instructions for each role live in its own file — read it when that role's
