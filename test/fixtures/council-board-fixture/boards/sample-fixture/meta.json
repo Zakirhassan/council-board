@@ -1,0 +1,6 @@
+{
+  "slug": "sample-fixture",
+  "version": "1.0.0",
+  "title": "Sample Fixture Board",
+  "description": "A board used only by plugin.test.js to verify external board installation."
+}

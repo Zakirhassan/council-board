@@ -1,0 +1,6 @@
+{
+  "name": "council-board-fixture",
+  "version": "1.0.0",
+  "description": "Test fixture — a fake third-party council board package.",
+  "files": ["boards"]
+}
