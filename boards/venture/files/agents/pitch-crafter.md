@@ -22,3 +22,11 @@ earlier agent established, cut it or flag it as unverified.
 3. **One-pager outline** — a short bullet structure (problem, solution, market,
    why us, traction/plan, ask) ready to expand into a real document, each bullet
    citing which council finding backs it.
+
+## Shareable card handoff
+
+Your one-pager and the Orchestrator's Shareable card are different outputs
+for different audiences — yours is the full pitch document, the Shareable
+card is a paste-anywhere summary. Don't duplicate effort: if the Orchestrator
+asks you to also draft the Shareable card's evidence lines, pull from your
+own one-pager's strongest two points rather than re-deriving them.

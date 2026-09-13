@@ -48,6 +48,34 @@ test('venture board documents fast/deep mode and a post-round-1 checkpoint', () 
   assert.match(orchestrator, /--fast/);
 });
 
+const { validateSession } = require('../src/schema');
+const fs = require('node:fs');
+const path = require('node:path');
+
+test('orchestrator instructs writing session JSON and per-agent transcripts to disk', () => {
+  const board = loadBoard('venture');
+  const orchestrator = fileContent(board, 'agents/orchestrator.md');
+  assert.match(orchestrator, /\.council\/sessions\//);
+  assert.match(orchestrator, /session-schema\.md/);
+  assert.match(orchestrator, /transcript/i);
+});
+
+test('venture board produces a shareable card', () => {
+  const board = loadBoard('venture');
+  const combined = board.body + fileContent(board, 'agents/orchestrator.md') + fileContent(board, 'agents/pitch-crafter.md');
+  assert.match(combined, /[Ss]hareable card/);
+  assert.match(combined, /shareCard/);
+});
+
+test('the golden example session validates against the schema', () => {
+  const examplePath = path.join(__dirname, '..', 'docs', 'examples', 'venture-session.example.json');
+  const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));
+  const result = validateSession(example);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.valid, true);
+  assert.equal(example.board, 'venture');
+});
+
 test('every research agent carries the untrusted-content contract', () => {
   const board = loadBoard('venture');
   const researchAgents = [

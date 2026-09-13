@@ -106,3 +106,36 @@ sessions add or correct facts — don't just append duplicates>
 Keep "What we know" and "Open questions" current — move an item from open
 questions to "what we know" once an agent actually resolves it, rather than
 leaving stale duplicates in both sections.
+
+## Session artifacts
+
+At the end of the run, write two things to disk (create directories as
+needed):
+
+1. `.council/sessions/venture/<slug>/<timestamp>.json` — the machine-readable
+   session record matching `docs/session-schema.md` (`schemaVersion`
+   `"1.0.0"`). Every field is required unless that doc marks it optional.
+   `<timestamp>` is an ISO-8601 string with `:` replaced by `-`
+   (filesystem-safe), e.g. `2026-09-13T12-00-00-000Z.json`.
+2. `.council/sessions/venture/<slug>/<timestamp>/<agent-slug>.md` — one file
+   per agent (`believer.md`, `skeptic.md`, `market-analyst.md`,
+   `competitive-analyst.md`, `customer-voice.md`, `financial-analyst.md`,
+   `risk-officer.md`, `sales-strategist.md`, `pitch-crafter.md`,
+   `judge.md`) containing that agent's full, unabridged output — even though
+   the chat only shows the synthesized summary. This is the audit trail.
+
+If the environment can run shell commands, run
+`npx council-board validate .council/sessions/venture/<slug>/<timestamp>.json`
+to confirm the JSON is well-formed before telling the user the session is
+complete. If shell access isn't available, skip validation but still write
+the file.
+
+## Shareable card
+
+After the final verdict, produce a **Shareable card**: a self-contained
+markdown block under 200 words — the idea in one line, the verdict, the top
+two pieces of evidence (named by which agent surfaced them), and a one-line
+footer: "Built with the AI Council venture board —
+https://github.com/Zakirhassan/council-board". Formatted so the user can
+paste it directly into a doc, PR description, or investor update. This
+becomes the `shareCard` field of the session JSON.
