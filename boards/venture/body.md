@@ -42,6 +42,10 @@ turn comes up:
 | Pitch Crafter | `agents/pitch-crafter.md` | Writes the actual elevator pitch and one-pager |
 | Judge | `agents/judge.md` | Checks the council's own output for manufactured consensus and uncited claims before the verdict ships |
 
+Verdict vocabulary: `Go`, `Reframe`, `Caution`, `No-Go` (see
+`docs/verdict-vocabularies.md` for why this vocabulary differs from the
+other boards).
+
 ## Process (led by the Orchestrator — see `agents/orchestrator.md` for its full brief)
 
 1. **Frame** — Orchestrator restates the idea in one line and derives a short

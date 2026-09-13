@@ -67,6 +67,20 @@ test('venture board produces a shareable card', () => {
   assert.match(combined, /shareCard/);
 });
 
+test('every board cross-references the shared verdict-vocabulary doc', () => {
+  for (const slug of ['strategy', 'code-review', 'pricing', 'venture']) {
+    const b = loadBoard(slug);
+    assert.match(b.body, /verdict-vocabularies\.md/, `${slug} body.md should reference the vocab doc`);
+  }
+});
+
+test('docs/verdict-vocabularies.md documents all four boards\' vocabularies', () => {
+  const doc = fs.readFileSync(path.join(__dirname, '..', 'docs', 'verdict-vocabularies.md'), 'utf8');
+  for (const term of ['Go', 'Reframe', 'Caution', 'No-Go', 'Approve', 'Nit', 'Fix-before-merge', 'Block', 'Raise', 'Hold', 'Lower']) {
+    assert.ok(doc.includes(term), `verdict-vocabularies.md should mention "${term}"`);
+  }
+});
+
 test('the golden example session validates against the schema', () => {
   const examplePath = path.join(__dirname, '..', 'docs', 'examples', 'venture-session.example.json');
   const example = JSON.parse(fs.readFileSync(examplePath, 'utf8'));

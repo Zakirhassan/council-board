@@ -34,6 +34,9 @@ asks for the board's input (or explicitly invokes it, e.g. `/council pricing`).
    - `Hold` — the proposed price is right
    - `Lower` — the price should come down
    - `Reframe` — the packaging/unit of pricing is wrong, not just the number
+
+   (See `docs/verdict-vocabularies.md` for why this vocabulary differs from
+   the other boards.)
 5. Render the results as a table:
 
    | Advisor | Verdict | Take |

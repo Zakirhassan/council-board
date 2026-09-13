@@ -31,6 +31,9 @@ explicitly invokes the board, e.g. `/council code-review`).
    - `Nit` — non-blocking suggestions only
    - `Fix-before-merge` — has to change before this ships
    - `Block` — serious issue, do not merge as-is
+
+   (See `docs/verdict-vocabularies.md` for why this vocabulary differs from
+   the other boards.)
 4. Render the results as a table:
 
    | Reviewer | Verdict | Finding |

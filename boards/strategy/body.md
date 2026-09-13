@@ -36,6 +36,9 @@ asks for the council/board's input (or explicitly invokes it, e.g. `/council`).
    - `Reframe` — the question or framing is wrong, not necessarily the idea
    - `Caution` — proceed, but a specific risk needs handling first
    - `No-Go` — don't do this, or not yet
+
+   (See `docs/verdict-vocabularies.md` for why this vocabulary differs from
+   the other boards.)
 5. Render the results as a table:
 
    | Advisor | Verdict | Take |
