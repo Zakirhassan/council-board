@@ -1,5 +1,9 @@
 # Council
 
+[![npm version](https://img.shields.io/npm/v/council-board.svg)](https://www.npmjs.com/package/council-board)
+[![CI](https://github.com/Zakirhassan/council-board/actions/workflows/ci.yml/badge.svg)](https://github.com/Zakirhassan/council-board/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Turn your AI coding assistant into a council of advisors that debates a decision
 before you commit to it.
 
@@ -14,19 +18,36 @@ entirely inside the conversation you're already having.
 ## What it does
 
 Ask your assistant to run the council on a decision, and instead of one flat
-opinion you get five independent takes, forced to disagree where they actually
-would:
+opinion you get independent takes, forced to disagree where they actually would,
+plus a synthesized call — not a summary of everyone's opinion, an actual
+decision.
+
+**You:**
+> Run the strategy council: should I niche my agency down to one offer?
+
+**Council (`strategy` board):**
 
 | Advisor | Verdict | Take |
 |---|---|---|
 | The Contrarian | Caution | Don't niche yet — fix delivery capacity first |
 | First Principles | Reframe | Wrong question — niche the buyer, not the outcome |
-| The Expansionist | Niche-hard | Niche to the steepest-demand offer, let audience follow |
-| The Outsider | Niche | Wins on clarity, but only if sold as an outcome |
+| The Expansionist | Reframe | Niche to the steepest-demand offer, let audience follow |
+| The Outsider | Go | Wins on clarity, but only if sold as an outcome |
 | The Executor | Reframe | Let the data pick it — double down on what's already closing |
 
-...followed by a synthesis: where they agree, where they genuinely conflict, and
-one concrete recommendation — not a summary of all five rows again.
+**Synthesis**
+
+> Four of five agree the *offer* isn't the wrong level of decision — the framing
+> is. Only the Contrarian flags a real blocker (delivery capacity), and it's
+> worth resolving before committing either way.
+>
+> **Recommendation:** don't pick a niche in the abstract. Pull your last 90 days
+> of closed deals, find the offer with the highest close rate, and niche to
+> *that* — informed by data, not a guess about which vertical sounds right.
+
+That's one pass of a 5-advisor board. The `venture` board runs a full multi-round
+process — independent debate, live research, a reconvened argument, then a
+pitch — see [below](#venture-the-ai-council-deep-dive).
 
 ## Install
 
@@ -96,11 +117,13 @@ nothing beyond the conversation you were already having — no separate API key,
 no orchestration server, no new dependency to keep updated. It's just a better
 prompt, packaged so it's the same one-line install everywhere you work.
 
-## Contributing a board
+## Contributing
 
 Boards are self-contained: a `meta.json` (`slug`, `title`, `description`) and a
 `body.md` with the advisor roster, verdict vocabulary, and process, dropped
-into `boards/<slug>/`. See the existing boards for the shape. PRs welcome.
+into `boards/<slug>/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide
+to adding a board (including multi-agent boards like `venture`) and running the
+test suite. PRs welcome.
 
 ## License
 

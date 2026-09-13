@@ -5,6 +5,9 @@
   "bin": {
     "council": "./bin/council.js"
   },
+  "scripts": {
+    "test": "node --test"
+  },
   "files": [
     "bin",
     "src",
