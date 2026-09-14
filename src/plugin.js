@@ -35,9 +35,29 @@ function packToTemp(spec) {
   return { tarballPath: path.join(tmp, filename), tmp, name, version };
 }
 
+let cachedIsGnuTar;
+
+function isGnuTar() {
+  // --force-local (needed so GNU tar doesn't mistake a Windows drive letter
+  // like "C:\..." for a remote "host:path" spec) is a GNU-tar-only flag —
+  // BSD tar (macOS's default, and some minimal Linux images) rejects it
+  // outright. Detect the actual implementation rather than guessing from
+  // the platform, since Windows can have either (Git for Windows bundles
+  // GNU tar; System32\tar.exe is BSD tar).
+  if (cachedIsGnuTar === undefined) {
+    try {
+      cachedIsGnuTar = /GNU tar/i.test(execFileSync('tar', ['--version'], { encoding: 'utf8' }));
+    } catch {
+      cachedIsGnuTar = false;
+    }
+  }
+  return cachedIsGnuTar;
+}
+
 function extractTarball(tarballPath, destDir) {
   fs.mkdirSync(destDir, { recursive: true });
-  execFileSync('tar', ['--force-local', '-xzf', tarballPath, '-C', destDir], { encoding: 'utf8' });
+  const args = isGnuTar() ? ['--force-local', '-xzf', tarballPath, '-C', destDir] : ['-xzf', tarballPath, '-C', destDir];
+  execFileSync('tar', args, { encoding: 'utf8' });
   return destDir;
 }
 
