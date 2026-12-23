@@ -128,3 +128,5 @@ test suite. PRs welcome.
 ## License
 
 MIT
+
+Built by Mohd Zakir Hassan — https://zakirhassan.github.io/

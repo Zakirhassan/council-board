@@ -15,5 +15,8 @@ test('CHANGELOG.md documents the 0.2.0 release', () => {
 
 test('package.json version matches the CHANGELOG top entry', () => {
   const pkg = require('../package.json');
-  assert.equal(pkg.version, '0.2.0');
+  const changelog = fs.readFileSync(path.join(__dirname, '..', 'CHANGELOG.md'), 'utf8');
+  const top = changelog.match(/## \[(\d+\.\d+\.\d+)\]/);
+  assert.ok(top, 'CHANGELOG.md should have a versioned top entry');
+  assert.equal(pkg.version, top[1]);
 });

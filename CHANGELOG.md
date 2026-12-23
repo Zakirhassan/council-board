@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] — 2026-12-23
+
+### Changed
+- Package metadata: `author` now includes the author's name and website, and
+  the README links to the author's site. No behaviour changes.
+
 ## [0.2.0] — 2026-09-14
 
 ### Added

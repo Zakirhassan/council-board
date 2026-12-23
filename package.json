@@ -1,6 +1,6 @@
 {
   "name": "council-board",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn your AI coding assistant into a council of advisors that debates a decision before you commit to it — install with npx, no API keys, no servers.",
   "bin": {
     "council": "bin/council.js"
@@ -17,7 +17,10 @@
     "LICENSE"
   ],
   "license": "MIT",
-  "author": "Zakir Hassan",
+  "author": {
+    "name": "Mohd Zakir Hassan",
+    "url": "https://zakirhassan.github.io/"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Zakirhassan/council-board.git"
